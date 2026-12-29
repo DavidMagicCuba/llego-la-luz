@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101c2d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon192.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <meta name="apple-mobile-web-app-title" content="Llegó la Luz" />
+    <meta name="application-name" content="Llegó la Luz" />
+    <link rel="icon" href="./icon192.png" />
+    <title>Llegó la Luz · San Germán</title>
+  </head>
+  <body class="luz">
+    <main>
+      <div class="mast">
+        <header>
+          <img class="logo" src="./icon192.png" width="52" height="52" alt="" />
+          <div>
+            <h1>Llegó la Luz</h1>
+            <p>San Germán · Urbano Noris</p>
+          </div>
+          <span class="tag">v1.2.0-beta3</span
+          ><button id="theme" class="quiet" aria-label="Cambiar tema">☀</button>
+        </header>
+        <nav aria-label="Navegación">
+          <button data-tab="home" aria-selected="true">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M3 10 12 3 21 10V21H15V14H9V21H3Z" /></svg
+            ><span>Inicio</span></button
+          ><button data-tab="map">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M2 5 9 2 15 5 22 2V19L15 22 9 19 2 22Z M9 2V19M15 5V22" /></svg
+            ><span>Mapa</span></button
+          ><button data-tab="history">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2" /></svg
+            ><span>Historial</span></button
+          ><button data-tab="news">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M5 4h16v15a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V9h3M5 4v14M9 9h8M9 13h8M9 17h4" /></svg
+            ><span>Partes</span></button
+          ><button data-tab="settings">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path
+                d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"
+              /></svg
+            ><span>Ajustes</span>
+          </button>
+        </nav>
+      </div>
+      <div id="connection" class="banner" hidden>
+        Sin conexión · Los datos guardados pueden haber cambiado.
+      </div>
+      <section class="panel" id="area-picker">
+        <select hidden id="municipality" aria-label="Municipio"></select>
+        <label for="zone">Mi circuito</label>
+        <select id="zone">
+          <option value="">Vista general · No sé mi circuito</option>
+          <option value="urbano noris 1">Urbano Noris 1</option>
+          <option value="urbano noris 2">Urbano Noris 2</option>
+        </select>
+        <div id="neighborhood" hidden>
+          <label for="barrio">Barrio o reparto · opcional</label
+          ><select id="barrio"></select>
+          <p class="sub" id="nearby"></p>
+        </div>
+        <small hidden id="catalog-note">Elige tu circuito si lo conoces.</small>
+        <div class="actions compact">
+          <button id="consult" aria-label="Actualizar estado">
+            <svg
+              class="ico"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M20 4v6h-6M4 20v-6h6M20 10A8 8 0 0 0 5 7M4 14a8 8 0 0 0 15 3" /></svg
+            ><span>Actualizar estado</span></button
+          ><button id="favorite" aria-label="Favorito" class="quiet">☆</button>
+        </div>
+        <div id="favorites" class="chips"></div>
+      </section>
+      <div id="tab-home">
+        <section class="panel" id="notices-panel" hidden>
+          <h2>Avisos</h2>
+          <div id="notices"></div>
+        </section>
+        <p class="sub" id="reading-source" role="status" hidden></p>
+        <section id="sky" aria-labelledby="return-heading">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 640 210"
+            preserveAspectRatio="xMaxYMax meet"
+            class="horizon"
+          >
+            <defs>
+              <radialGradient id="dusk" cx="70%" cy="87%" r="71%">
+                <stop stop-color="#ffb758" />
+                <stop offset=".32" stop-color="#bd6260" />
+                <stop offset=".64" stop-color="#51486e" />
+                <stop offset="1" stop-color="#1b3150" />
+              </radialGradient>
+              <linearGradient id="fade">
+                <stop stop-color="#192f4c" />
+                <stop offset="1" stop-color="#192f4c" stop-opacity="0" />
+              </linearGradient>
+              <g id="tower" stroke="#111f36" stroke-width="2.6" fill="none" stroke-linejoin="round">
+                <path
+                  d="M-30 192L-12 116 -6 38 0 0 6 38 12 116 30 192M-25 171L12 116 -9 85 8 57 -5 34M25 171L-12 116 9 85 -8 57 5 34M-19 146H19M-12 116H12M-9 85H9M-25 171H25M-28 191L19 146M28 191L-19 146"
+                />
+                <path d="M-31 38H31L4 25H-4ZM-40 68H40L8 54H-8ZM-48 99H48L10 83H-10Z" fill="#17283c" />
+                <path d="M-29 38v8M29 38v8M-38 68v8M38 68v8M-46 99v8M46 99v8" stroke-width="4" />
+              </g>
+            </defs>
+            <path fill="url(#dusk)" d="M0 0h640v210H0z" />
+            <circle cx="445" cy="145" r="42" fill="#ffdb87" opacity=".12" />
+            <circle cx="445" cy="145" r="32" fill="#ffe398" />
+            <path
+              fill="#ffd3a8"
+              opacity=".32"
+              d="M350 127q16-9 31-5 13-10 30 1l49 4zM490 80l44-3q12-7 29 0l34 3zM240 100l30-2q10-12 25-4l14 2 31 4z"
+            />
+            <path
+              fill="#56445d"
+              d="M0 172L160 162 240 172 286 159 327 166 370 153 390 156 414 150 440 158 488 146 510 151 578 130 640 132V210H0Z"
+            />
+            <path
+              fill="#2c304b"
+              d="M0 177L257 161 281 170 333 166 370 180 430 166 449 170 490 162 527 169 590 155 640 160V210H0Z"
+            />
+            <g fill="none" stroke="#121f37" stroke-width="1.65">
+              <path
+                d="M100 73Q242 169 307 118Q427 177 501 66Q594 103 680 30M100 98Q235 185 302 135Q420 186 492 96Q600 128 680 59M100 134Q230 202 298 152Q416 195 484 127Q598 156 680 100M340 118Q491 177 559 66Q596 73 680 12M345 135Q490 190 568 96Q626 107 680 48M349 152Q472 197 576 127Q621 128 680 87"
+              />
+            </g>
+            <use href="#tower" transform="translate(323 93) scale(.55)" />
+            <use href="#tower" transform="translate(530 20)" />
+            <path
+              fill="#121f36"
+              d="M0 181H260v-6h14v7h35v4h38v-8h16v7h12v-15h17v9h10l10-6 12 6v4h18v-8h24v10h19v-5h27v-6h28v4h13v-11h21v6h18v-13h18v10h34v40H0Z"
+            />
+            <path
+              stroke="#ffd584"
+              stroke-width="3"
+              stroke-dasharray="4 4 3 6"
+              d="M350 183h10m19-7h10m17 7h12m26-3h19m26 5h24m44-12h10m29-6h12"
+            />
+            <path d="M0 0h300v210H0z" fill="url(#fade)" />
+          </svg>
+          <div class="clock"><span id="cuba-clock"></span>Hora de Cuba</div>
+          <div class="skycontent">
+            <p id="return-area"></p>
+            <h2 id="return-heading">Estado de la corriente</h2>
+            <div id="live-box"></div>
+          </div>
+        </section>
+        <div class="workspace">
+          <div class="primary">
+            <section class="panel" id="return-panel" aria-label="Estimaciones de regreso">
+              <h2>¿Cuándo vuelve la luz?</h2>
+              <div id="return-list"></div>
+              <div id="own-time" role="status"></div>
+              <button type="button" class="quiet" id="own-clear" hidden>Borrar mi cálculo</button>
+              <details id="own-settings">
+                <summary>Me dijeron cuánto falta</summary>
+                <form id="own-form">
+                  <p class="sub">
+                    Introduce el tiempo que falta desde ahora. Solo se guarda en este dispositivo.
+                  </p>
+                  <div class="own-fields">
+                    <label
+                      >Horas<input
+                        type="number"
+                        min="0"
+                        max="48"
+                        step="1"
+                        placeholder="0"
+                        inputmode="numeric"
+                        id="own-hours"
+                    /></label>
+                    <label
+                      >Minutos<input
+                        type="number"
+                        min="0"
+                        max="59"
+                        step="1"
+                        placeholder="0"
+                        inputmode="numeric"
+                        id="own-minutes"
+                    /></label>
+                  </div>
+                  <button type="submit">Calcular hora de regreso</button>
+                  <p id="own-error" role="alert"></p>
+                </form>
+              </details>
+              <details>
+                <summary>Cómo estimamos la hora</summary>
+                <p class="sub">
+                  Partimos del último dato del circuito. Si varios vecinos coinciden en que sigue el
+                  apagón después del parte, actualizamos el tiempo sin luz. Si llega un aviso de luz más
+                  reciente, pausamos la estimación.
+                </p>
+                <p class="sub">
+                  Buscamos al menos tres cortes comparables de los últimos 30 días. El más reciente pesa
+                  un 70 % y el resto aporta un 30 % mediante su mediana. Si ese corte es antiguo o su
+                  final es incierto, usamos un 55 % y un 45 %. Estos porcentajes son pesos del cálculo,
+                  no probabilidades de acierto.
+                </p>
+                <p class="sub">
+                  Si el apagón ya superó al anterior, solo usamos cortes que pudieron durar más. La hora
+                  se redondea a 15 minutos. La franja puede cambiar con el siguiente aviso. Cuando hay
+                  dos o más antecedentes con déficit similar, usamos esos días para el cálculo de apoyo.
+                  Con tres regresos evaluados corregimos el error habitual hasta una hora. La confianza
+                  resume la cantidad de datos y la amplitud de la franja. El déficit nacional por sí solo
+                  no fija la hora de regreso.
+                </p>
+                <p class="sub">
+                  Un nuevo corte después de que el circuito salga de la lista ayuda a estimar cuánto duró
+                  el anterior. Esa duración puede ser imprecisa. Si faltan datos o varían demasiado, no
+                  mostramos una hora.
+                </p>
+              </details>
+            </section>
+            <section class="panel">
+              <h2>Urbano Noris en el parte de Holguín</h2>
+              <div id="official-status"><p class="sub">Consultando…</p></div>
+            </section>
+          </div>
+          <div class="secondary">
+            <section class="panel status" id="status" aria-live="polite">
+              <h2>¿Tienes luz ahora?</h2>
+              <p id="scope" class="scope"></p>
+              <div class="actions">
+                <button id="on" class="green">
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M13 2 4 14h7l-1 8 10-12h-8Z" /></svg
+                  ><span>Llegó la luz</span></button
+                ><button id="off" class="red">
+                  <svg
+                    class="ico"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M3 3l18 18M9 5a8 8 0 0 1 10 10M5 7a8 8 0 0 0 11 12" /></svg
+                  ><span>Se fue la luz</span>
+                </button>
+              </div>
+              <div class="tally">
+                <span class="label">Vecinos · Últimas 6 horas</span
+                ><strong id="state" class="sr-only">Sin información</strong>
+                <p id="detail">Consultando municipio…</p>
+              </div>
+              <p id="feedback" role="status"></p>
+              <button id="correct" class="quiet" hidden>Corregir mi último reporte</button>
+              <button id="share" class="quiet">
+                <svg
+                  class="ico"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M8 11l8-5M8 13l8 5M2 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M16 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0"
+                  /></svg
+                ><span>Compartir estado</span>
+              </button>
+            </section>
+            <section class="panel" aria-live="polite">
+              <div class="heading">
+                <h2>Balance de la UNE</h2>
+                <span class="badge">Cuba · Pico</span>
+              </div>
+              <p id="sync9" class="sub" role="status"></p>
+              <p id="balance-date" class="sub">Buscando el parte nacional…</p>
+              <div id="balance-numbers" hidden></div>
+              <p id="national-message"></p>
+              <p class="sub" id="analysis-local"></p>
+              <details>
+                <summary>Cómo se calcula</summary>
+                <p class="sub">
+                  Al restar la disponibilidad a la demanda nacional prevista obtenemos el déficit en
+                  megavatios, con un mínimo de cero. La afectación prevista por la UNE puede ser
+                  distinta. Los reportes locales se cuentan una vez por dispositivo en seis horas. El
+                  porcentaje nacional no indica la probabilidad ni la duración de un apagón en tu casa.
+                </p>
+              </details>
+              <a
+                id="une-source"
+                href="https://www.unionelectrica.cu/nota-informativa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Consultar la UNE</a
+              >
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="tab-map" hidden>
+        <section class="panel">
+          <h2>Urbano Noris · San Germán</h2>
+          <p class="sub">
+            El color resume las últimas tres horas en el municipio. El servicio puede variar entre
+            circuitos.
+          </p>
+          <svg class="mapbox" viewBox="98 191 169 135" role="img" aria-label="Contorno de Urbano Noris">
+            <path
+              id="local-land"
+              d="M172,201 173,204 171,207 174,206 176,215 182,210 196,209 197,206 206,209 208,217 229,220 234,224 255,225 250,232 251,235 255,235 254,237 257,239 255,241 256,243 251,246 250,250 252,251 248,261 237,256 242,268 238,274 233,272 231,279 232,281 230,283 221,286 226,285 225,289 228,290 229,295 227,298 228,312 222,312 217,316 217,312 219,310 220,303 215,305 212,301 210,304 208,302 204,304 203,308 193,306 186,290 184,291 181,286 183,283 182,281 178,280 176,276 173,273 164,274 157,268 147,267 146,264 129,263 131,260 134,261 135,254 127,250 126,253 116,253 107,247 123,229 127,228 124,227 126,225 129,226 127,222 128,221 130,223 131,217 134,213 135,215 153,215 154,218 163,219 164,212 172,201Z"
+              fill="#9ca3af"
+            />
+            <text x="186" y="244" text-anchor="middle" fill="white" font-size="10" font-weight="700">
+              Urbano Noris
+            </text>
+          </svg>
+          <p id="map-status" role="status"></p>
+          <div id="map-list"></div>
+          <small>El mapa muestra el límite municipal. Los circuitos se consultan por separado.</small
+          ><br />
+          <small
+            >Límites simplificados de
+            <a href="https://github.com/yudivian/cuba-geojsons" target="_blank" rel="noopener noreferrer"
+              >Yudivián Almeida Cruz · Cuba GeoJSON (MIT)</a
+            >.</small
+          >
+        </section>
+      </div>
+      <div id="tab-history" hidden>
+        <section class="panel">
+          <h2>Hoy en San Germán</h2>
+          <div id="comparison"></div>
+          <p class="sub">
+            Desde medianoche en Cuba. Los cambios de Administración tienen prioridad durante el plazo indicado. Un estado confirmado por vecinos se estima hasta el próximo cambio
+            o hasta 3 horas. Se suman los cortes documentados en partes sin duplicar minutos. Sin datos
+            suficientes, el tiempo queda sin clasificar.
+          </p>
+          <p class="sub">
+            Acierto significa que la primera estimación quedó a 30 minutos o menos del regreso reportado.
+            Se evalúan hasta 30 cortes por circuito.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>Historial eléctrico</h2>
+          <label for="days">Período</label
+          ><select id="days">
+            <option value="1">Últimas 24 horas</option>
+            <option value="7" selected>Últimos 7 días</option>
+            <option value="30">Últimos 30 días</option>
+          </select>
+          <div id="history-stats" class="statgrid"></div>
+          <p class="sub">
+            Observaciones registradas, no horas totales con/sin servicio. Los intervalos sin datos no se
+            inventan.
+          </p>
+          <div id="history"></div>
+        </section>
+      </div>
+      <div id="tab-news" hidden>
+        <section class="panel">
+          <div class="heading">
+            <h2>Partes oficiales</h2>
+            <button id="refresh" class="quiet">Actualizar</button>
+          </div>
+          <p class="sub">
+            Avisos locales y balance nacional. Consulta el canal de Holguín para leer los partes
+            completos.
+          </p>
+          <div id="official"><p>Consultando comunicados…</p></div>
+          <a href="https://t.me/s/elecholguin" target="_blank" rel="noopener noreferrer"
+            >Abrir canal oficial ↗</a
+          >
+        </section>
+      </div>
+      <div id="tab-settings" hidden>
+<section class="panel"><h2>Consumo de datos</h2><label><input type="checkbox" id="save-power"> Ahorrar batería y datos</label><p class="sub">Con la app visible, consultar cada 10 minutos en vez de cada 2. Puedes actualizar a mano en cualquier momento.</p></section>
+        <section class="panel">
+          <p id="my-id" class="sub"></p>
+          <h2>Notificaciones</h2>
+          <p hidden id="native-note" class="sub">Los avisos web se gestionan desde el navegador. En esta aplicación puedes consultar los partes y enviar reportes.</p>
+          <div hidden id="android-alerts">
+<p class="sub">Para ver los dos circuitos en la pantalla de inicio, mantén pulsado un espacio libre, abre Widgets y elige Llegó la Luz. El tiempo restante se calcula al actualizar.</p>
+<p class="sub">Android consultará el servicio en segundo plano, incluso al cerrar la app. El ahorro de batería o la falta de conexión pueden retrasar los avisos.</p>
+<label for="alert-zone">Recibir avisos de</label><select id="alert-zone"><option value="0">Ambos circuitos</option><option value="1">Circuito 1</option><option value="2">Circuito 2</option></select>
+<button id="enable-alert">Activar o guardar</button> <button class="quiet" id="try-alert">Probar aviso</button> <button hidden class="quiet" id="health-alert">Estado de los avisos</button> <button class="quiet" id="stop-alert">Desactivar</button></div>
+<div id="web-push">
+          <p class="sub">
+            Sigue el municipio o circuito seleccionado. Los avisos se procesan cuando el servidor
+            sincroniza datos y pueden tardar. Requieren permiso y conexión.
+          </p>
+          <label
+            ><input id="use-favorites" type="checkbox" /> Usar todos mis favoritos en lugar de la
+            selección actual</label
+          >
+          <label
+            ><input id="use-official" type="checkbox" /> Incluir partes de la UNE y afectaciones locales,
+            cambios de hora prevista y un recordatorio cuando falten unos 30 minutos</label
+          >
+          <label><input id="use-notices" type="checkbox" /> Incluir avisos de Urbano Noris</label>
+          <p class="sub">
+            Si cambias tus favoritos, vuelve a guardar los avisos. La app consulta los partes al abrirse y en Android con avisos activos en segundo plano. Los recordatorios pueden retrasarse o faltar.
+          </p>
+          <button id="push-on">Activar o guardar</button>
+          <button id="push-test" class="quiet">Probar aviso en este teléfono</button>
+          <button id="push-off" class="quiet">Desactivar</button>
+          <p id="push-info" class="sub" role="status"></p></div>
+        </section>
+        <section class="panel"><h2>Conexión para reportes</h2>
+          <p class="sub">La consulta y el envío usan conexiones distintas. Puedes probar el envío sin modificar el estado de la luz.</p>
+          <button id="test-link" class="quiet">Probar envío</button>
+          <p class="sub" id="test-link-result" role="status"></p></section>
+        <section class="panel">
+          <h2>Instalar aplicación</h2>
+          <p class="sub">
+            <a download href="./Llego_la_Luz_v1.2.0-beta3.apk">Descargar para Android · APK 1.2.0 beta 3</a>
+          </p>
+          <button id="install" hidden>Instalar Llegó la Luz</button>
+          <p class="sub">
+            En Android también puedes usar el navegador e instalar la aplicación desde su menú. iPhone:
+            Safari → Compartir → Añadir a pantalla de inicio. Para avisos push en iPhone se requiere iOS
+            16.4+ y abrir desde el icono.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>Privacidad</h2>
+          <p class="sub">
+            No pedimos nombre, teléfono ni GPS. Usamos un identificador aleatorio de este navegador,
+            municipio, barrio y circuito opcionales y hora de reporte. Si activas avisos, guardamos una
+            suscripción técnica. Los reportes son orientativos. No se publica tu identificador. Los
+            reportes y el historial quedan guardados en la base del proyecto. El administrador puede
+            moderar reportes y bloquear dispositivos. Para limitar el abuso se usa una huella temporal de
+            la conexión cuando está configurada. Puedes desactivar los avisos arriba y borrar las
+            preferencias desde tu navegador.
+          </p>
+          <button class="quiet" id="problem">Copiar informe de problema</button>
+          <p id="problem-info" role="status"></p>
+          <a href="./admin.html">Administración</a>
+        </section>
+      </div>
+      <footer>
+        <a download href="./Llego_la_Luz_v1.2.0-beta3.apk">Descargar APK para Android</a><br />Proyecto
+        independiente · Creado por DAVIDMAGIC<br />No es un servicio oficial de la UNE.
+      </footer>
+    </main>
+    <script src="./lecturas.js"></script>
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./features.js"></script>
+  </body>
+</html>

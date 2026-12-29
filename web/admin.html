@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./admin.css" />
+    <title>Llegó la Luz · Administración</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img class="logo" src="./icon192.png" width="52" height="52" alt="" />
+        <div>
+          <h1>Administración</h1>
+          <p>Llegó la Luz · San Germán</p>
+        </div>
+        <a href="./">Ver app ↗</a>
+      </header>
+      <section class="panel" id="access">
+        <div id="sign-in">
+          <h2>Acceso privado</h2>
+          <p class="sub">Gestiona el servicio de los circuitos 1 y 2 de Urbano Noris.</p>
+          <label for="token">Clave de administración</label>
+          <input
+            type="password"
+            id="token"
+            autocomplete="current-password"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+        <div id="account">
+          <span id="clock" hidden></span><button id="login">Entrar al panel</button>
+          <button id="logout" hidden class="quiet">Salir</button>
+        </div>
+        <p id="feedback" class="sub" role="status"></p>
+      </section>
+      <div id="admin" hidden>
+        <section class="panel service">
+          <h2>Estado de la corriente</h2>
+          <div id="circuit-cards" class="pair"></div>
+          <form id="service-form">
+            <fieldset>
+              <legend>¿Dónde quieres actualizar?</legend>
+              <div class="targets">
+                <label
+                  ><input type="radio" name="target" value="both" checked /><span>Ambos</span></label
+                >
+                <label
+                  ><input type="radio" name="target" value="urbano noris 1" /><span
+                    >Circuito 1</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="target" value="urbano noris 2" /><span
+                    >Circuito 2</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+            <div class="settings">
+              <div>
+                <label for="validity">Mantener el cambio</label
+                ><select id="validity">
+                  <option value="15">15 minutos</option>
+                  <option value="30">30 minutos</option>
+                  <option value="60" selected>1 hora</option>
+                  <option value="120">2 horas</option>
+                  <option value="180">3 horas</option>
+                </select>
+              </div>
+              <div>
+                <label for="age">Empezó hace</label>
+                <div class="elapsed-fields">
+                  <input
+                    id="hours"
+                    aria-label="Horas transcurridas"
+                    type="number"
+                    min="0"
+                    max="23"
+                    placeholder="0"
+                    inputmode="numeric"
+                  /><span>h</span>
+                  <input
+                    id="minutes"
+                    aria-label="Minutos transcurridos"
+                    type="number"
+                    min="0"
+                    max="59"
+                    placeholder="0"
+                    inputmode="numeric"
+                  /><span>min</span>
+                </div>
+              </div>
+            </div>
+            <p class="sub">
+              Deja el tiempo en cero si el cambio acaba de ocurrir. Al vencer el plazo, la app volverá a
+              usar los partes y reportes.
+            </p>
+            <label class="check"
+              ><input id="fault" type="checkbox" /> Avería o mantenimiento · sin pronóstico</label
+            >
+            <div class="pair">
+              <button type="button" class="power-on" id="power-on">Hay luz</button>
+              <button type="button" class="power-off" id="power-off">Sin luz</button>
+            </div>
+            <button type="button" id="power-auto" class="quiet">Volver al modo automático</button>
+          </form>
+          <p id="power-result" role="status"></p>
+        </section>
+        <details class="panel">
+          <summary>Últimos cambios manuales</summary>
+          <div id="change-log"></div>
+        </details>
+        <h2 class="tools-heading">Herramientas</h2>
+        <details class="panel">
+          <summary>Balance nacional</summary>
+          <div class="tools">
+            <p class="sub">
+              Si falla la lectura automática, pega la nota oficial de la UNE con fecha, disponibilidad y
+              demanda del pico. Se marcará como carga manual y prevalecerá ese día.
+            </p>
+            <textarea id="note-text" maxlength="8000" aria-label="Nota oficial de la UNE"></textarea
+            ><button id="add-note">Importar parte nacional</button>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Empresa Eléctrica de Holguín</summary>
+          <div class="tools">
+            <p id="sync-state" class="sub"></p>
+            <button id="sync">Sincronizar Telegram</button>
+            <p id="usage" class="sub"></p>
+            <p id="health" class="sub"></p>
+            <div id="quality"></div>
+            <button id="backup">Descargar copia de datos</button>
+            <p class="sub">
+              Historial, partes nacionales, predicciones, avisos y catálogo en JSON. Se excluyen
+              dispositivos, reportes individuales, claves y suscripciones.
+            </p>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Barrios y repartos</summary>
+          <div class="tools">
+            <input
+              id="area-name"
+              maxlength="80"
+              placeholder="Nombre del barrio"
+              aria-label="Nombre del barrio"
+            /><select id="area-zone" aria-label="Circuito del barrio">
+              <option value="">Sin asignar o ambos</option>
+              <option value="urbano noris 1">Circuito 1</option>
+              <option value="urbano noris 2">Circuito 2</option></select
+            ><button id="area-add">Guardar barrio</button>
+            <div id="areas"></div>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Colaboradores</summary>
+          <div class="tools">
+            <p>
+              Verifica el código con el vecino y autorízalo desde su reporte. Sus próximos reportes de
+              circuito se confirmarán al instante.
+            </p>
+            <div id="trusted"></div>
+          </div>
+        </details>
+        <details class="panel">
+          <summary>Dispositivos bloqueados</summary>
+          <div class="tools">
+            <div id="blocked"></div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Publicar aviso</summary>
+          <div class="tools">
+            <select id="notice-m"></select
+            ><textarea id="notice" maxlength="500" placeholder="Escribe un comunicado"></textarea
+            ><button id="publish">Publicar</button>
+            <div id="notices"></div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Catálogo verificado</summary>
+          <div class="tools">
+            <p class="sub">
+              Agrega solo asociaciones comprobadas entre un nombre del parte y un circuito real. No
+              asignes una línea compartida sin confirmar su alcance.
+            </p>
+            <select id="circuit-m"></select
+            ><input id="alias" placeholder="Nombre del parte oficial" maxlength="80" /><input
+              id="zone"
+              placeholder="Nombre del circuito para el usuario"
+              maxlength="80"
+            /><button id="add">Guardar asociación</button>
+            <button id="backfill" class="quiet">Importar historial de partes guardados</button>
+            <div id="catalog"></div>
+            <h2>Sin asociación confirmada</h2>
+            <p class="sub">
+              Nombres detectados en partes recientes. Comprueba su municipio antes de agregarlos.
+            </p>
+            <div id="unmapped" class="chips"></div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>Reportes recientes</summary>
+          <div class="tools">
+            <p id="subscriptions" class="sub"></p>
+            <div id="reports"></div>
+          </div>
+        </details>
+      </div>
+    </main>
+    <dialog id="confirm-change" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirmar cambio</h2>
+      <p id="preview"></p>
+      <p class="sub">Este cambio será visible para los usuarios de la app.</p>
+      <div class="pair">
+        <button class="quiet" id="cancel-change" autofocus>Cancelar</button
+        ><button id="apply-change">Confirmar</button>
+      </div>
+    </dialog>
+    <script src="./lecturas.js"></script>
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>

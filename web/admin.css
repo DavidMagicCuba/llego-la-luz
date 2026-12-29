@@ -1,0 +1,312 @@
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -15%, #20385a, transparent 580px), #0c1727;
+}
+main {
+  max-width: 720px;
+  padding-top: max(22px, env(safe-area-inset-top));
+}
+header {
+  margin: 4px 0 23px;
+  gap: 13px;
+}
+header a {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 650;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+header p,
+.sub,
+small {
+  color: #bac9de;
+}
+.panel,
+dialog {
+  border-radius: 19px;
+  background: #15283f;
+  border: 1px solid #304861;
+  padding: clamp(14px, 4vw, 22px);
+}
+#access:has(#sign-in:not([hidden])) {
+  margin: 8vh auto 0;
+  max-width: 440px;
+  border-top: 4px solid var(--accent);
+}
+#sign-in h2 {
+  font-size: 1.45rem;
+}
+#sign-in p {
+  margin: 6px 0 25px;
+}
+input,
+select,
+textarea {
+  border: 1px solid #415a77;
+  background: #0d1c2f;
+  font: inherit;
+  color: white;
+  border-radius: 11px;
+  min-width: 0;
+}
+button {
+  border-radius: 12px;
+  border-color: transparent;
+}
+button.quiet {
+  border: 1px solid #47617e;
+  color: #f3f7fd;
+  min-height: 42px;
+  padding: 9px 14px;
+}
+#account,
+.check,
+.elapsed-fields {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#login {
+  flex: 1;
+}
+#access.open {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.open #login {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+#clock {
+  margin-right: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #c3d1e5;
+}
+#feedback:not(:empty),
+#power-result:not(:empty) {
+  margin-top: 12px;
+  color: #ffdc77;
+  font-size: 0.95rem;
+}
+.pair,
+.settings,
+.targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#circuit-cards {
+  margin: 15px 0 20px;
+}
+.circuit {
+  padding: 14px;
+  border-radius: 14px;
+  background: #0e1e32;
+  border: 1px solid #334b67;
+}
+.circuit small,
+.circuit strong {
+  display: block;
+}
+.circuit strong {
+  margin: 6px 0;
+  font-size: clamp(1.05rem, 4.7vw, 1.38rem);
+  line-height: 1.15;
+}
+.circuit strong:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  vertical-align: middle;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.circuit[data-state='on'] strong {
+  color: #67e2af;
+}
+.circuit[data-state='off'] strong {
+  color: #ff9799;
+}
+.circuit small {
+  line-height: 1.5;
+  font-size: 0.81rem;
+}
+.circuit b {
+  font-size: 0.92rem;
+}
+.circuit .mode {
+  color: #fbd46b;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend,
+label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.targets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  background: #0c1a2b;
+  border-radius: 13px;
+  gap: 4px;
+  margin: 8px 0 18px;
+}
+.targets label {
+  position: relative;
+  margin: 0;
+}
+.targets input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.targets span {
+  display: block;
+  text-align: center;
+  padding: 11px 1px;
+  cursor: pointer;
+  border-radius: 10px;
+  white-space: nowrap;
+  color: #c9d6eb;
+}
+.targets input:checked + span {
+  background: #ffd454;
+  color: #101f35;
+}
+.targets input:focus-visible + span {
+  outline: 2px solid white;
+}
+.settings select,
+.elapsed-fields input {
+  height: 46px;
+  margin-bottom: 0;
+}
+.elapsed-fields input {
+  padding: 8px 3px;
+  text-align: center;
+  width: 62px;
+}
+.elapsed-fields {
+  gap: 5px;
+  color: #c0cfe3;
+  font-size: 0.9rem;
+}
+.settings {
+  margin-bottom: 10px;
+}
+.check {
+  margin: 18px 0;
+  cursor: pointer;
+  color: #d8e5f4;
+}
+.check input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #ffd454;
+}
+.power-on,
+.power-off {
+  min-height: 58px;
+  font-size: 1.15rem;
+  color: #0b1e30;
+}
+.power-on {
+  background: #6ee5b2;
+}
+.power-off {
+  background: #ff9799;
+}
+#power-auto {
+  width: 100%;
+  margin-top: 10px;
+}
+.tools-heading {
+  margin: 23px 0 12px;
+}
+details.panel {
+  padding: 0;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+summary {
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 650;
+  color: #edf4ff;
+  cursor: pointer;
+}
+summary::marker {
+  color: #ffda66;
+}
+.tools,
+#change-log {
+  padding: 0 16px 16px;
+}
+.tools > p,
+.tools > h2,
+.tools > div:not(:empty),
+.tools > button,
+.tools > textarea {
+  margin: 10px 0;
+}
+.tools textarea {
+  width: 100%;
+  min-height: 105px;
+  padding: 12px;
+}
+#change-log p {
+  font-size: 0.9rem;
+  border-top: 1px solid #354b64;
+  padding: 10px 0;
+}
+dialog {
+  width: min(90vw, 410px);
+  color: white;
+}
+dialog p {
+  margin: 15px 0;
+}
+dialog::backdrop {
+  background: #030a16b8;
+}
+@media (max-width: 420px) {
+  .pair,
+  .settings {
+    gap: 8px;
+  }
+  .circuit {
+    padding: 11px;
+  }
+  .targets span,
+  .settings label {
+    font-size: 0.8rem;
+  }
+  header {
+    gap: 8px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+  main {
+    padding-inline: 12px;
+  }
+  .settings select {
+    padding: 6px;
+  }
+  #clock {
+    font-size: 0.77rem;
+  }
+}
