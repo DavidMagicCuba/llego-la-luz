@@ -1,0 +1,92 @@
+name: San Germán · Consulta pública
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+concurrency:
+  group: pages
+  cancel-in-progress: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Preparar datos de los dos circuitos
+        run: |
+          python3 - <<'PYTHON'
+          import json, time, pathlib, urllib.request
+          api='https://llego-la-luz.woodyhorn256.chatgpt.site/api/watch'
+          with urllib.request.urlopen(api, timeout=35) as r:
+              data=json.load(r)
+          now=int(time.time()*1000)
+          stamp=data['time']
+          if type(stamp)!=int or abs(now-stamp)>600000 or len(data['rows'])!=2:
+              raise ValueError('La fuente no está actualizada o faltan circuitos')
+          rows=[]
+          for i,raw in enumerate(data['rows'],1):
+              def millis(k):
+                  n=raw.get(k)
+                  return n if type(n)==int and n>0 else 0
+              at,until,eta=map(millis,['at','validUntil','expected'])
+              state=raw.get('state')
+              if state not in ('on','off') or not (0<at<=now+60000 and until>now):
+                  state='unknown'
+              rows.append(dict(id=i,state=state,at=at,validUntil=until,expected=eta if state=='off' and now<eta<now+86400000 else 0))
+          out=pathlib.Path('public')
+          out.mkdir(exist_ok=True)
+          (out/'estado.json').write_text(json.dumps(dict(time=stamp,rows=rows),separators=(',',':')))
+          PYTHON
+          cat > public/index.html <<'HTML'
+          <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Llegó la Luz · San Germán</title>
+          <style>
+          *{box-sizing:border-box}body{margin:auto;max-width:500px;padding:32px 19px;background:#101b2d;color:#f3f8ff;font:17px/1.45 system-ui}header{display:flex;align-items:center;gap:14px;margin-bottom:24px}b{background:#ffd254;color:#101b2d;border-radius:15px;display:grid;place-items:center;font-size:36px;width:55px;height:55px}h1{font-size:27px;margin:0;letter-spacing:-1px}small,p{color:#bccde6}article{border:1px solid #374964;border-radius:18px;padding:18px;margin:14px 0;background:#1c2b42}strong{display:block;font-size:25px;color:#ffd254}.on{color:#87e9b9}.off{color:#ffb18f}button{background:#ffd254;color:#101b2d;border:0;padding:14px;width:100%;border-radius:12px;font:inherit;font-weight:700}button:disabled{opacity:.65}footer{font-size:14px;color:#bdcee2;margin-top:16px}
+          </style><header><b>ϟ</b><div><h1>Llegó la Luz</h1><small>San Germán · Urbano Noris</small></div></header>
+          <p id="info" role="status">Buscando la última actualización…</p><main></main><button>Consultar de nuevo</button><footer>Prueba de lectura · Hora de Cuba<br>Esta versión permite consultar los dos circuitos. Los reportes se envían desde la app original.</footer>
+          <script>
+          const main=document.querySelector('main'),btn=document.querySelector('button'),msg=document.querySelector('#info');
+          const stamp=t=>new Date(t).toLocaleString('es-CU',{timeZone:t>=Date.UTC(2026,9,25)&&t<Date.UTC(2027,10,7,5)?'Etc/GMT+4':'America/Havana',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+          let data,offline=true;
+          try{data=JSON.parse(localStorage.getItem('sg1'))}catch{}
+          function paint(){
+           main.replaceChildren();
+           if(!data){msg.textContent='Sin datos. Comprueba tu conexión y vuelve a intentarlo.';return}
+           const now=Date.now(),old=offline||now-data.time>1800000||data.time>now+120000;
+           msg.textContent=(old?'Copia sin confirmar · ':'Última consulta · ')+stamp(data.time);
+           for(const r of data.rows){
+           const card=document.createElement('article'),status=document.createElement('strong'),detail=document.createElement('small');
+           const state=r.validUntil>now?r.state:'unknown';
+           const label=state==='on'?'Hay luz':state==='off'?'Sin luz':'Sin confirmar';
+           status.textContent=old&&state!=='unknown'?'Antes · '+label:label;
+           if(!old)status.className=state;
+           detail.textContent=r.at?'Último dato · '+stamp(r.at):'Sin información reciente';
+           card.append('Circuito '+r.id,status,detail);
+           if(!old&&state==='off'&&r.expected>now){const p=document.createElement('p');p.textContent='Regreso estimado · '+stamp(r.expected);card.append(p)}
+           main.append(card);
+           }}
+          async function update(){
+           btn.disabled=true;const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+           try{
+           const res=await fetch('./estado.json',{cache:'no-store',signal:ctrl.signal});
+           if(!res.ok)throw Error();
+           const d=await res.json();
+           if(!Number.isFinite(d.time)||d.rows.length!==2||d.rows.some((r,i)=>r.id!==i+1)||d.time<(data?.time||0))throw Error();
+           data=d;offline=false;try{localStorage.setItem('sg1',JSON.stringify(d))}catch{}
+           }catch{offline=true}finally{clearTimeout(timer);btn.disabled=false;paint()}
+          }
+          btn.onclick=update;if(data)paint();update();setInterval(paint,30000);setInterval(()=>{if(!document.hidden&&!btn.disabled)update()},900000);
+          </script></html>
+          HTML
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
